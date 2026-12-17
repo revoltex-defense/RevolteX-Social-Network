@@ -67,7 +67,7 @@ No totals or duplicated author information are stored in the posts table. They a
 
 ## Suggested live demo
 
-1. Sign in as Amr. The feed shows his own posts and posts from Sara and Omar, including Omar's Friends Only post. Maya has a pending friend request.
+1. Sign in as Revo. The feed shows his own posts and posts from Sara and Omar, including Omar's Friends Only post. Maya has a pending friend request.
 2. Open Connections → Incoming. Accept Maya. Refresh the feed to see her posts. Sign in as another user or remove the friendship to see the privacy rule.
 3. Publish a post, optionally attach a PNG/JPG/WebP file (up to 2 MB), and select a visibility. React, change the reaction, toggle it off, and add a comment.
 4. Open My profile and update the bio and upload a photo.
