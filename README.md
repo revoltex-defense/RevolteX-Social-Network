@@ -17,7 +17,7 @@ All demo accounts use the password **Revolte123**.
 
 | Username | Email |
 |---|---|
-| amr | amr@revoltex.test |
+| revo | revo@revoltex.test |
 | sara | sara@revoltex.test |
 | omar | omar@revoltex.test |
 | maya | maya@revoltex.test |
