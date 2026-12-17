@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>RevolteX | Social Network</title>
+        <link rel="stylesheet" href="css/style.css" />
+        <script src="js/app.js" defer></script>
+        <script src="js/posts.js" defer></script>
+        <script src="js/connections.js" defer></script>
+    </head>
+    <body>
+        <!-- Sign in and registration -->
+        <section id="auth-page" class="auth-page">
+            <div class="auth-wrap">
+                <div class="auth-intro">
+                    <div class="brand">
+                        revolte<span>X</span><small>SOCIAL NETWORK</small>
+                    </div>
+                    <h1>Connect with<br />your <span>people.</span></h1>
+                    <p>
+                        Share updates, make connections and explore communities
+                        that interest you.
+                    </p>
+                    <div class="intro-bottom">
+                        <span>Friends</span><span>Posts</span
+                        ><span>Groups</span>
+                    </div>
+                </div>
+                <div class="auth-card panel">
+                    <h2 id="auth-title">Welcome back</h2>
+                    <p class="muted" id="auth-description">
+                        Sign in to your RevolteX account.
+                    </p>
+                    <form id="auth-form" class="form-stack">
+                        <div id="registration-fields" class="form-stack" hidden>
+                            <label
+                                >Full name<input
+                                    name="full_name"
+                                    maxlength="80"
+                                    required
+                                    disabled
+                                    autocomplete="name"
+                            /></label>
+                            <label
+                                >Username<input
+                                    name="username"
+                                    maxlength="30"
+                                    pattern="[A-Za-z0-9_]+"
+                                    required
+                                    disabled
+                                    autocomplete="username"
+                            /></label>
+                        </div>
+                        <label
+                            >Email<input
+                                type="email"
+                                name="email"
+                                maxlength="120"
+                                required
+                                autocomplete="email"
+                        /></label>
+                        <label
+                            >Password<input
+                                type="password"
+                                name="password"
+                                minlength="6"
+                                required
+                                autocomplete="current-password"
+                        /></label>
+                        <p id="auth-error" class="error-message" hidden></p>
+                        <button
+                            class="button primary"
+                            id="auth-submit"
+                            type="submit"
+                        >
+                            Sign in
+                        </button>
+                    </form>
+                    <p class="auth-switch muted">
+                        <span id="switch-label">New here?</span>
+                        <button id="auth-switch" class="text-button">
+                            Create account
+                        </button>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <div id="app" hidden>
+            <header class="topbar">
+                <div class="nav-wrap">
+                    <button id="home-button" class="brand">
+                        revolte<span>X</span><small>SOCIAL NETWORK</small>
+                    </button>
+                    <form id="top-search" class="top-search">
+                        <input
+                            name="keyword"
+                            type="search"
+                            placeholder="Search people by name or username"
+                            aria-label="Search people"
+                        /><button type="submit" class="button secondary">
+                            Search
+                        </button>
+                    </form>
+                    <div class="account-bar">
+                        <button id="account-button" class="user-button">
+                            <span class="avatar mini" id="header-avatar"></span
+                            ><span id="header-name"></span>
+                        </button>
+                        <button id="logout-button" class="button secondary">
+                            Sign out
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <div class="layout">
+                <aside class="sidebar">
+                    <nav class="panel nav-panel" aria-label="Main navigation">
+                        <button class="nav-link active" data-page="feed">
+                            <span class="nav-symbol">⌂</span> Newsfeed
+                        </button>
+                        <button class="nav-link" data-page="people">
+                            <span class="nav-symbol">＋</span> Connections
+                            <span
+                                class="counter"
+                                id="pending-count"
+                                hidden
+                            ></span>
+                        </button>
+                        <button class="nav-link" data-page="groups">
+                            <span class="nav-symbol">◫</span> Groups
+                        </button>
+                        <button class="nav-link" data-page="profile">
+                            <span class="nav-symbol">○</span> My profile
+                        </button>
+                    </nav>
+                    <div class="sidebar-foot">
+                        RevolteX · ANU<br />Database Systems Project
+                    </div>
+                </aside>
+
+                <main>
+                    <section class="page" id="feed-page">
+                        <div class="page-heading">
+                            <div>
+                                <span class="eyebrow">YOUR NETWORK</span>
+                                <h1>Newsfeed</h1>
+                                <p class="muted">
+                                    Latest updates from you and your friends.
+                                </p>
+                            </div>
+                            <button class="button secondary" id="refresh-feed">
+                                Refresh
+                            </button>
+                        </div>
+                        <div id="feed-composer"></div>
+                        <div id="feed-posts" class="post-list"></div>
+                    </section>
+
+                    <section class="page" id="people-page" hidden>
+                        <div class="page-heading">
+                            <div>
+                                <span class="eyebrow">YOUR NETWORK</span>
+                                <h1>Connections</h1>
+                                <p class="muted">
+                                    Find people and manage friend requests.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="panel filter-panel">
+                            <form id="people-search" class="search-row">
+                                <input
+                                    name="keyword"
+                                    type="search"
+                                    placeholder="Name or username"
+                                    aria-label="Search connections"
+                                />
+                                <button class="button primary" type="submit">
+                                    Search
+                                </button>
+                            </form>
+                            <div
+                                class="tabs"
+                                role="group"
+                                aria-label="Connection type"
+                            >
+                                <button class="tab active" data-filter="all">
+                                    All people
+                                </button>
+                                <button class="tab" data-filter="friends">
+                                    Friends
+                                </button>
+                                <button class="tab" data-filter="incoming">
+                                    Incoming
+                                </button>
+                                <button class="tab" data-filter="sent">
+                                    Sent
+                                </button>
+                            </div>
+                        </div>
+                        <div id="people-list" class="people-list"></div>
+                    </section>
+
+                    <section class="page" id="groups-page" hidden>
+                        <div class="page-heading">
+                            <div>
+                                <span class="eyebrow">COMMUNITIES</span>
+                                <h1>Interest groups</h1>
+                                <p class="muted">
+                                    Join communities and share ideas.
+                                </p>
+                            </div>
+                            <button
+                                class="button primary"
+                                id="group-create-button"
+                            >
+                                + Create group
+                            </button>
+                        </div>
+                        <form
+                            id="group-form"
+                            class="panel form-stack create-panel"
+                            hidden
+                        >
+                            <h2>Create a group</h2>
+                            <label
+                                >Group name<input
+                                    name="name"
+                                    maxlength="80"
+                                    required
+                            /></label>
+                            <label
+                                >Description<textarea
+                                    name="description"
+                                    maxlength="250"
+                                    rows="3"
+                                    required
+                                ></textarea>
+                            </label>
+                            <div class="row-actions">
+                                <button type="submit" class="button primary">
+                                    Create group</button
+                                ><button
+                                    type="button"
+                                    class="button secondary"
+                                    id="cancel-group-form"
+                                >
+                                    Cancel
+                                </button>
+                            </div>
+                        </form>
+                        <div id="group-list" class="group-list"></div>
+                    </section>
+
+                    <section class="page" id="group-page" hidden>
+                        <button id="back-groups" class="text-button back-link">
+                            ← All groups
+                        </button>
+                        <div class="panel group-hero">
+                            <div class="group-avatar" id="group-initial"></div>
+                            <h1 id="group-name"></h1>
+                            <p id="group-description" class="muted"></p>
+                            <p id="group-meta" class="group-meta"></p>
+                            <div id="group-actions" class="row-actions"></div>
+                        </div>
+                        <div id="group-composer"></div>
+                        <div id="group-posts" class="post-list"></div>
+                    </section>
+
+                    <section class="page" id="profile-page" hidden>
+                        <div class="panel profile-card">
+                            <div class="profile-cover"></div>
+                            <div class="profile-body">
+                                <span
+                                    id="profile-avatar"
+                                    class="avatar large"
+                                ></span>
+                                <div class="profile-heading">
+                                    <div>
+                                        <h1 id="profile-name"></h1>
+                                        <p
+                                            id="profile-username"
+                                            class="muted"
+                                        ></p>
+                                    </div>
+                                    <button
+                                        id="edit-profile-button"
+                                        class="button secondary"
+                                        hidden
+                                    >
+                                        Edit profile
+                                    </button>
+                                </div>
+                                <p id="profile-bio" class="profile-bio"></p>
+                                <div class="profile-meta">
+                                    <span id="profile-joined"></span
+                                    ><span id="profile-friends"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <form
+                            class="panel create-panel form-stack"
+                            id="profile-form"
+                            hidden
+                        >
+                            <h2>Edit profile</h2>
+                            <label
+                                >Full name<input
+                                    name="full_name"
+                                    maxlength="80"
+                                    required
+                            /></label>
+                            <label
+                                >Bio<textarea
+                                    name="bio"
+                                    maxlength="250"
+                                    rows="3"
+                                    placeholder="Tell people about yourself"
+                                ></textarea>
+                            </label>
+                            <label
+                                >Profile photo<input
+                                    type="file"
+                                    name="photo"
+                                    accept="image/png,image/jpeg,image/webp"
+                            /></label>
+                            <div class="row-actions">
+                                <button type="submit" class="button primary">
+                                    Save profile</button
+                                ><button
+                                    id="profile-cancel"
+                                    type="button"
+                                    class="button secondary"
+                                >
+                                    Cancel
+                                </button>
+                            </div>
+                        </form>
+                        <h2 class="section-title">Posts</h2>
+                        <div id="profile-posts" class="post-list"></div>
+                    </section>
+                </main>
+
+                <aside class="right-sidebar">
+                    <section class="panel side-card">
+                        <div class="side-heading">
+                            <h3>Friend requests</h3>
+                            <button class="text-button" id="see-requests">
+                                See all
+                            </button>
+                        </div>
+                        <div id="request-preview"></div>
+                    </section>
+                    <section class="panel side-card">
+                        <div class="side-heading">
+                            <h3>Your groups</h3>
+                            <button class="text-button" id="see-groups">
+                                See all
+                            </button>
+                        </div>
+                        <div id="group-preview"></div>
+                    </section>
+                </aside>
+            </div>
+        </div>
+
+        <div id="toast" role="status" aria-live="polite" hidden></div>
+
+        <!-- Reusable card templates. All HTML remains in this file. -->
+        <template id="composer-template">
+            <form class="panel composer form-stack">
+                <div class="composer-title">
+                    <span class="avatar mini composer-avatar"></span
+                    ><label>Share an update</label>
+                </div>
+                <textarea
+                    name="content"
+                    maxlength="2000"
+                    rows="3"
+                    placeholder="What’s on your mind?"
+                    required
+                ></textarea>
+                <div class="composer-footer">
+                    <label class="file-control"
+                        >Image (optional)<input
+                            type="file"
+                            name="image"
+                            accept="image/png,image/jpeg,image/webp"
+                    /></label>
+                    <label
+                        >Visibility<select name="visibility">
+                            <option>Public</option>
+                            <option>Friends Only</option>
+                        </select></label
+                    >
+                    <button type="submit" class="button primary">
+                        Publish
+                    </button>
+                </div>
+            </form>
+        </template>
+        <template id="post-template">
+            <article class="panel post-card">
+                <div class="post-header">
+                    <button type="button" class="author-button">
+                        <span class="avatar post-avatar"></span
+                        ><span
+                            ><strong class="post-author"></strong
+                            ><small class="post-username muted"></small
+                        ></span>
+                    </button>
+                    <button
+                        class="button small secondary delete-post"
+                        type="button"
+                        hidden
+                    >
+                        Delete
+                    </button>
+                </div>
+                <div class="post-meta">
+                    <span class="post-date"></span
+                    ><span class="privacy-tag"></span>
+                </div>
+                <p class="post-content"></p>
+                <img class="post-image" alt="Post attachment" hidden />
+                <div class="post-counter">
+                    <span class="reaction-count"></span
+                    ><button
+                        type="button"
+                        class="text-button comment-count"
+                    ></button>
+                </div>
+                <div class="reaction-row">
+                    <button type="button" class="reaction" data-reaction="Like">
+                        <span>♡</span> Like
+                    </button>
+                    <button type="button" class="reaction" data-reaction="Love">
+                        <span>♥</span> Love
+                    </button>
+                    <button
+                        type="button"
+                        class="reaction"
+                        data-reaction="Insightful"
+                    >
+                        <span>✦</span> Insightful
+                    </button>
+                    <button type="button" class="reaction comments-toggle">
+                        Comment
+                    </button>
+                </div>
+                <section class="comments-section" hidden>
+                    <div class="comments-list"></div>
+                    <form class="comment-form">
+                        <input
+                            name="content"
+                            maxlength="500"
+                            placeholder="Write a comment..."
+                            aria-label="Comment"
+                            required
+                        /><button type="submit" class="button primary small">
+                            Send
+                        </button>
+                    </form>
+                </section>
+            </article>
+        </template>
+        <template id="comment-template">
+            <article class="comment">
+                <span class="avatar mini comment-avatar"></span>
+                <div class="comment-body">
+                    <strong class="comment-author"></strong>
+                    <p class="comment-content"></p>
+                    <small class="comment-date muted"></small>
+                </div>
+            </article>
+        </template>
+        <template id="person-template">
+            <article class="panel person-card">
+                <button type="button" class="author-button person-profile">
+                    <span class="avatar person-avatar"></span
+                    ><span
+                        ><strong class="person-name"></strong
+                        ><small class="muted person-username"></small
+                    ></span>
+                </button>
+                <p class="person-bio muted"></p>
+                <div class="row-actions person-actions"></div>
+            </article>
+        </template>
+        <template id="group-template">
+            <article class="panel group-card">
+                <div class="group-avatar"></div>
+                <button class="group-title text-button" type="button"></button>
+                <p class="group-description muted"></p>
+                <p class="group-meta"></p>
+                <div class="row-actions group-card-actions"></div>
+            </article>
+        </template>
+        <template id="preview-template">
+            <button type="button" class="preview-row">
+                <span class="avatar mini preview-avatar"></span
+                ><span
+                    ><strong class="preview-name"></strong
+                    ><small class="preview-info muted"></small
+                ></span>
+            </button>
+        </template>
+        <template id="button-template"
+            ><button class="button secondary small" type="button"></button
+        ></template>
+        <template id="empty-template"><p class="panel empty"></p></template>
+    </body>
+</html>
