@@ -44,7 +44,7 @@ The data is fictional. The database includes 6 users, 7 friendship records, 10 p
 | uploads/ | Profile photos and post images, including Apache access rules |
 | screenshots/ | Actual application screenshots for the later report |
 
-## Database decisions to understand for the discussion
+## Database decisions to understand
 
 - **users**. Email and username are individually unique. A password is stored as a hash.
 - **friendships**. A recursive M:N relationship. The smaller user ID is stored first, so the same pair cannot appear twice. requested_by records the sender. A CHECK ensures the sender belongs to the pair. Only the receiver can accept or decline.
